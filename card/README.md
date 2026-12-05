@@ -1,7 +1,7 @@
 # Staff card pages
 
 Self-contained pages opened by a tap (NFC) or scan (QR) of a printed
-PeakTravel staff card. Each person gets one folder here, named by their slug:
+Peak Travel staff card. Each person gets one folder here, named by their slug:
 
     card/<slug>/index.html   the page a tap or scan opens
     card/<slug>/contact.vcf  vCard 3.0, imports natively on iOS and Android
@@ -67,8 +67,29 @@ To re-check the type after a deploy (PowerShell):
 
     curl.exe -sI https://peaktravel.net/card/rawezh-qasm/contact.vcf | findstr /i "content-type"
 
-## Not built yet
+## Staff check pages (`/verify/<id>/`)
 
-A `/verify/<idNumber>` page showing photo, name, department and active/expired
-only — no contact details — so a client can confirm someone is staff. That one
-needs somewhere to store card status, so it is a separate decision.
+`https://peaktravel.net/verify/<id>/` lets a client confirm that someone is current
+Peak Travel staff. It shows the photo, name, position, department, employee number
+and **Active** or **Expired / Not valid**, and no contact details.
+`https://peaktravel.net/verify/` is a lookup box: type the number printed on the card.
+
+    verify/index.html       the lookup box (no listing, never a roster)
+    verify/<id>/index.html  one page per card, e.g. verify/PT-0429/
+    404.html                any unknown number lands here: "not a current card"
+
+The card's status is stored in its own page, so there is still no roster file:
+
+- `data-status="active"` with `data-valid-through="YYYY-MM"`: the page reads
+  **Active** until the end of that month, then switches itself to **Expired**.
+- When someone leaves or a card is lost, change the page to the "Not valid"
+  status block (or delete the folder, so the number falls through to the 404).
+  Do it the same day; a stale page vouches for someone who is no longer staff.
+- The photo is a small copy (320 px wide) of the one on the person's card page.
+- Keep `noindex, nofollow`.
+
+### Adding a card
+
+Add the person to the card folder as above, then add `verify/<id>/index.html` with
+the same name, position, department, number and valid-through date as the printed
+card. Open both URLs on a phone before the print run.
