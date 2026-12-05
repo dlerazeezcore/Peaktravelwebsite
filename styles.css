@@ -1,4 +1,4 @@
-/* PeakTravel Design System — global entry point.
+/* Peak Travel Design System — global entry point.
    Consumers link this one file. Imports only. */
 
 @import url("tokens/fonts.css");

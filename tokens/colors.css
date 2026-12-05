@@ -1,7 +1,7 @@
 /* ============================================================
-   PeakTravel — Color tokens
+   Peak Travel — Color tokens
    Derived 1:1 from Tulip Booking's design tokens (src/theme/tokens.ts).
-   PeakTravel is the premium parent brand: same trustworthy blue core,
+   Peak Travel is the premium parent brand: same trustworthy blue core,
    but a deeper, more corporate "ink" navy as the primary brand anchor.
    ============================================================ */
 
@@ -18,13 +18,13 @@
   --pt-blue-800: #0E3D7E;
   --pt-blue-900: #0B2E5F;
 
-  /* ---- Corporate navy "ink" (PeakTravel parent-brand anchor) ---- */
+  /* ---- Corporate navy "ink" (Peak Travel parent-brand anchor) ---- */
   --pt-ink-900: #081B3A;   /* deepest — dark hero backgrounds */
   --pt-ink-800: #0B2E5F;
   --pt-ink-700: #0E3D7E;
 
   /* ---- Primary brand colors ---- */
-  --pt-primary:        #1967D2;   /* PeakTravel blue */
+  --pt-primary:        #1967D2;   /* Peak Travel blue */
   --pt-primary-hover:  #1557B0;
   --pt-primary-active: #114A99;
   --pt-on-primary:     #FFFFFF;
